@@ -1,0 +1,58 @@
+[package]
+name = "lanbox"
+version = "0.1.0"
+description = "LanBox：局域网工具箱平台（首个工具：LanDrop 文件传输）"
+authors = ["LanBox Contributors"]
+edition = "2021"
+
+# Tauri v2 的库式结构：main.rs 调用 lanbox_lib::run()
+[lib]
+name = "lanbox_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+uuid = { version = "1", features = ["v4"] }
+
+# 异步运行时
+tokio = { version = "1", features = [
+    "rt-multi-thread",
+    "macros",
+    "sync",
+    "time",
+    "net",
+    "fs",
+    "io-util",
+] }
+tokio-util = { version = "0.7", features = ["io"] }
+
+# HTTP 文件服务（LanDrop 工具）
+axum = "0.8"
+tower-http = { version = "0.6", features = ["cors"] }
+
+# 下载客户端（局域网 HTTP，无需 TLS）
+reqwest = { version = "0.12", default-features = false, features = ["stream", "json"] }
+futures-util = "0.3"
+# async_zip 的 EntryStreamWriter 实现 futures-lite 的 AsyncWrite（写 zip 条目流用）
+futures-lite = "2"
+url = "2"
+
+# 批量下载 ZIP 流式打包
+async_zip = { version = "0.0.17", features = ["tokio", "deflate"] }
+
+# 多网卡广播地址枚举
+if-addrs = "0.13"
+
+[profile.release]
+codegen-units = 1
+lto = true
+strip = true

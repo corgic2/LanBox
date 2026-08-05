@@ -1,0 +1,30 @@
+:root {
+  --bg: #14161a;
+  --bg-elevated: #1c1f26;
+  --bg-hover: #242933;
+  --border: #2c313b;
+  --text: #e6e8ec;
+  --text-muted: #8a919e;
+  --accent: #4f8cff;
+  --online: #3ddc84;
+  --offline: #5a6070;
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  user-select: none;
+}
